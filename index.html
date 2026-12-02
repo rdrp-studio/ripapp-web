@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="img/icono.png">
 <title>RIPAPP</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}.gp-badge{display:inline-block;line-height:0;text-decoration:none;vertical-align:middle}.gp-badge img{height:54px;width:auto;display:block}</style>
 <style>
   /* Layout: el puente de noche. Fondo océano de la propia app; el único juego de color fuerte son las luces de navegación (babor roja, estribor verde, tope blanca) y el cian de la app como acento. */
   :root{
@@ -214,11 +214,7 @@
         <h1 data-i18n-html="hero_h1">El Reglamento para Prevenir los Abordajes, <em>siempre a bordo</em>.</h1>
         <p data-i18n="hero_p">RIPAPP reúne el RIPA completo y la teoría para entenderlo: luces y marcas de los buques, señales acústicas, balizamiento IALA, banderas del Código Internacional de Señales y cartas náuticas. Todo dibujado, todo sin conexión.</p>
         <div class="actions">
-          <a class="play" href="https://play.google.com/store/apps/details?id=com.rdrp.ripa" target="_blank" rel="noopener">
-            <svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg>
-            <span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span>
-          </a>
-          <span class="play as"><img src="img/appstore.png" alt="" width="28" height="28"><span><small data-i18n="as_small">Próximamente en</small><b>App Store</b></span></span>
+          <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.rdrp.ripa" target="_blank" rel="noopener"><img data-gp src="img/badges/google-play-es.svg" alt="Google Play" width="182" height="54"></a>
           <a class="ghost" href="#modulos" data-i18n="hero_more">Ver los módulos</a>
         </div>
         <div class="stats">
@@ -378,11 +374,7 @@
           <p data-i18n="cta_p">Disponible para Android e iOS. Pago único.</p>
         </div>
         <div class="cta-side">
-          <a class="play" href="https://play.google.com/store/apps/details?id=com.rdrp.ripa" target="_blank" rel="noopener">
-            <svg viewBox="0 0 28 30" aria-hidden="true"><path d="M1.2 1.1 15.4 15 1.2 28.9c-.4-.3-.7-.9-.7-1.6V2.7c0-.7.3-1.3.7-1.6z" fill="#00D7FE"/><path d="M20.1 19.7 15.4 15l4.7-4.7 5.6 3.2c1.6.9 1.6 2.4 0 3.3z" fill="#FFCE00"/><path d="M20.1 19.7 15.4 15 1.2 28.9c.5.5 1.4.6 2.3.1z" fill="#FF3A44"/><path d="M20.1 10.3 3.5 1C2.6.5 1.7.6 1.2 1.1L15.4 15z" fill="#00F076"/></svg>
-            <span><small data-i18n="play_small">Disponible en</small><b>Google Play</b></span>
-          </a>
-          <span class="play as"><img src="img/appstore.png" alt="" width="28" height="28"><span><small data-i18n="as_small">Próximamente en</small><b>App Store</b></span></span>
+          <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.rdrp.ripa" target="_blank" rel="noopener"><img data-gp src="img/badges/google-play-es.svg" alt="Google Play" width="182" height="54"></a>
           <small>RDRP Studio · com.rdrp.ripa</small>
         </div>
       </div>
@@ -431,6 +423,7 @@
     if (!T[l]) l = "es";
     cur = l; var t = T[l];
     document.documentElement.lang = l;
+    document.querySelectorAll("img[data-gp]").forEach(function(el){ el.src = "img/badges/google-play-" + l + ".svg"; });
     document.title = t._title;
     document.querySelectorAll("[data-i18n]").forEach(function(el){ var k = el.getAttribute("data-i18n"); if (t[k] != null) el.textContent = t[k]; });
     document.querySelectorAll("[data-i18n-html]").forEach(function(el){ var k = el.getAttribute("data-i18n-html"); if (t[k] != null) el.innerHTML = t[k]; });
